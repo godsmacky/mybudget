@@ -1,0 +1,272 @@
+:root {
+  color-scheme: dark;
+  --bg: #07111f;
+  --panel: #101c30;
+  --panel-alt: #14243e;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #eff4ff;
+  --muted: #9fb1cd;
+  --income: #42d392;
+  --expense: #ff7b72;
+  --balance: #7aa2ff;
+  --savings: #f4c95d;
+  --shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(122, 162, 255, 0.2), transparent 30%),
+    linear-gradient(180deg, #09111d 0%, #050a13 100%);
+  color: var(--text);
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.hero,
+.layout-grid,
+.summary-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.hero {
+  grid-template-columns: 2fr minmax(240px, 1fr);
+  align-items: stretch;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1,
+.section-heading h2 {
+  margin: 0;
+}
+
+.hero-copy,
+.section-note,
+.panel-label,
+.eyebrow,
+.item-meta,
+.field span,
+.planner-results p,
+.insights-list,
+.category-meta,
+.toggle-label {
+  color: var(--muted);
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+}
+
+.hero-panel,
+.summary-card,
+.card,
+.budget-item {
+  background: rgba(16, 28, 48, 0.92);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.hero-panel,
+.card {
+  padding: 1.25rem;
+}
+
+.hero-panel {
+  display: grid;
+  align-content: center;
+  gap: 0.45rem;
+}
+
+.hero-panel strong {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+.summary-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 1.5rem;
+}
+
+.summary-card {
+  padding: 1rem 1.2rem;
+}
+
+.summary-card p,
+.planner-results p,
+.category-meta p {
+  margin: 0 0 0.4rem;
+}
+
+.summary-card strong {
+  font-size: 1.6rem;
+}
+
+.income strong {
+  color: var(--income);
+}
+
+.expense strong {
+  color: var(--expense);
+}
+
+.balance strong {
+  color: var(--balance);
+}
+
+.savings strong {
+  color: var(--savings);
+}
+
+.layout-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 1.5rem;
+}
+
+.card {
+  margin-bottom: 1.5rem;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.item-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.budget-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(90px, 0.7fr));
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.expense-item {
+  grid-template-columns: minmax(0, 1.7fr) minmax(92px, 0.55fr) minmax(110px, 0.7fr) minmax(120px, 0.8fr) minmax(140px, 0.8fr);
+  align-items: center;
+}
+
+.item-title {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.item-meta {
+  font-size: 0.88rem;
+}
+
+.input,
+.select {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: var(--panel-alt);
+  color: var(--text);
+  padding: 0.75rem 0.85rem;
+  font: inherit;
+}
+
+.value-block {
+  align-self: center;
+}
+
+.value-block strong,
+.planner-results strong {
+  font-size: 1.1rem;
+}
+
+.toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.toggle-wrap input {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.planner-grid,
+.planner-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.insights-list {
+  margin: 1rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.category-breakdown {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.category-row {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.category-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bar-track {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7aa2ff 0%, #42d392 100%);
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .summary-grid,
+  .layout-grid,
+  .planner-grid,
+  .planner-results,
+  .budget-item,
+  .expense-item {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading,
+  .category-meta {
+    flex-direction: column;
+  }
+}

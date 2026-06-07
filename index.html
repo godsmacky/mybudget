@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyBudget Planner</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Family Budget Dashboard</p>
+          <h1>See every recurring cost and plan how to save more each month.</h1>
+          <p class="hero-copy">
+            Adjust amounts, change billing frequency, and test savings targets to
+            understand how much room you really have in the budget.
+          </p>
+        </div>
+        <div class="hero-panel">
+          <p class="panel-label">Suggested baseline</p>
+          <strong id="headline-summary">$0.00 left after expenses</strong>
+          <span id="headline-support">Loading budget picture…</span>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="Budget summary">
+        <article class="summary-card income">
+          <p>Monthly income</p>
+          <strong id="income-total">$0.00</strong>
+        </article>
+        <article class="summary-card expense">
+          <p>Monthly expenses</p>
+          <strong id="expense-total">$0.00</strong>
+        </article>
+        <article class="summary-card balance">
+          <p>Monthly remaining</p>
+          <strong id="net-total">$0.00</strong>
+        </article>
+        <article class="summary-card savings">
+          <p>Savings rate</p>
+          <strong id="savings-rate">0%</strong>
+        </article>
+      </section>
+
+      <section class="layout-grid">
+        <section class="card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Income</p>
+              <h2>Monthly household income</h2>
+            </div>
+          </div>
+          <div id="income-list" class="item-list" aria-live="polite"></div>
+        </section>
+
+        <section class="card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Planner</p>
+              <h2>What-if savings controls</h2>
+            </div>
+          </div>
+          <div class="planner-grid">
+            <label class="field">
+              <span>Target savings rate</span>
+              <input id="target-rate" type="range" min="5" max="40" step="1" value="20" />
+              <strong id="target-rate-value">20%</strong>
+            </label>
+            <label class="field">
+              <span>Extra monthly savings transfer</span>
+              <input id="extra-saving" type="number" min="0" step="10" value="250" />
+            </label>
+          </div>
+          <div class="planner-results">
+            <div>
+              <p>Target amount</p>
+              <strong id="target-amount">$0.00</strong>
+            </div>
+            <div>
+              <p>Projected leftover after transfer</p>
+              <strong id="after-transfer">$0.00</strong>
+            </div>
+          </div>
+          <ul id="insights-list" class="insights-list"></ul>
+        </section>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Expenses</p>
+            <h2>Recurring costs by month equivalent</h2>
+          </div>
+          <p class="section-note">
+            Toggle any row off to see how cancelling or pausing it would affect your monthly buffer.
+          </p>
+        </div>
+        <div id="expense-list" class="item-list" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Breakdown</p>
+            <h2>Where your money goes</h2>
+          </div>
+        </div>
+        <div id="category-breakdown" class="category-breakdown"></div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
