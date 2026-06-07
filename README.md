@@ -6,7 +6,7 @@ This repository now contains a lightweight static budgeting dashboard built with
 
 ## Run locally
 
-Because there is no build step, you can open `/tmp/workspace/godsmacky/mybudget/index.html` directly in a browser or serve the repository with a small static server, for example:
+Because there is no build step, you can open `index.html` directly in a browser from the repository root or serve the repository with a small static server, for example:
 
 ```bash
 cd /tmp/workspace/godsmacky/mybudget
