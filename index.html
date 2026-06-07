@@ -96,6 +96,30 @@
             Toggle any row off to see how cancelling or pausing it would affect your monthly buffer.
           </p>
         </div>
+        <form id="expense-form" class="expense-form" aria-label="Add a new expense">
+          <label class="field">
+            <span>Expense name</span>
+            <input id="expense-name" class="input" type="text" placeholder="e.g. Water bill" required />
+          </label>
+          <label class="field">
+            <span>Category</span>
+            <input id="expense-category" class="input" type="text" placeholder="e.g. Utilities" required />
+          </label>
+          <label class="field">
+            <span>Amount</span>
+            <input id="expense-amount-input" class="input" type="number" min="0" step="0.01" placeholder="0.00" required />
+          </label>
+          <label class="field">
+            <span>Frequency</span>
+            <select id="expense-frequency-input" class="select">
+              <option value="weekly">Weekly</option>
+              <option value="fortnightly">Fortnightly</option>
+              <option value="monthly" selected>Monthly</option>
+              <option value="quarterly">Quarterly</option>
+            </select>
+          </label>
+          <button type="submit" class="button">Add expense</button>
+        </form>
         <div id="expense-list" class="item-list" aria-live="polite"></div>
       </section>
 

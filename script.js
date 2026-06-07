@@ -55,6 +55,11 @@ const targetAmount = document.getElementById("target-amount");
 const extraSaving = document.getElementById("extra-saving");
 const afterTransfer = document.getElementById("after-transfer");
 const insightsList = document.getElementById("insights-list");
+const expenseForm = document.getElementById("expense-form");
+const expenseNameInput = document.getElementById("expense-name");
+const expenseCategoryInput = document.getElementById("expense-category");
+const expenseAmountInput = document.getElementById("expense-amount-input");
+const expenseFrequencyInput = document.getElementById("expense-frequency-input");
 
 function monthlyEquivalent(amount, frequency) {
   return amount * frequencyMultipliers[frequency];
@@ -134,6 +139,50 @@ function titleCase(value) {
   return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
+function createExpenseId(name) {
+  const base = name
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "expense";
+
+  let candidate = base;
+  let counter = 2;
+  while (expenseItems.some((item) => item.id === candidate)) {
+    candidate = `${base}-${counter}`;
+    counter += 1;
+  }
+
+  return candidate;
+}
+
+function addExpense(event) {
+  event.preventDefault();
+
+  const name = expenseNameInput.value.trim();
+  const category = expenseCategoryInput.value.trim();
+  const amount = Math.max(Number(expenseAmountInput.value) || 0, 0);
+  const frequency = expenseFrequencyInput.value;
+
+  if (!name || !category) {
+    return;
+  }
+
+  expenseItems.push({
+    id: createExpenseId(name),
+    name,
+    category,
+    amount,
+    frequency,
+    enabled: true,
+  });
+
+  expenseForm.reset();
+  expenseFrequencyInput.value = "monthly";
+  expenseNameInput.focus();
+  render();
+}
+
 function collectTotals() {
   const totalIncome = incomeItems.reduce((sum, item) => sum + monthlyEquivalent(item.amount, item.frequency), 0);
   const totalExpenses = expenseItems.reduce(
@@ -183,7 +232,7 @@ function renderBreakdown(totalExpenses) {
 
   const rows = Object.entries(grouped).sort((left, right) => right[1] - left[1]);
   if (!rows.length) {
-    categoryBreakdown.innerHTML = "<p class=\"item-meta\">No active expenses selected.</p>";
+    categoryBreakdown.innerHTML = '<p class="item-meta">No active expenses selected.</p>';
     return;
   }
 
@@ -252,6 +301,8 @@ function attachEvents() {
 
     updateItems(type, id, event.target);
   });
+
+  expenseForm.addEventListener("submit", addExpense);
 }
 
 function updateItems(type, id, target) {
