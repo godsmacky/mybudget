@@ -5,12 +5,14 @@ const frequencyMultipliers = {
   quarterly: 1 / 3,
 };
 
+const storageKey = "mybudget-custom-expenses";
+
 const incomeItems = [
   { id: "income-wife", name: "Wife salary", category: "Income", amount: 5723.62, frequency: "monthly" },
   { id: "income-me", name: "My salary", category: "Income", amount: 6674.6, frequency: "monthly" },
 ];
 
-const expenseItems = [
+const defaultExpenseItems = [
   { id: "outlook", name: "Microsoft Premium Outlook", category: "Subscriptions", amount: 5.98, frequency: "monthly", enabled: true },
   { id: "icloud", name: "Apple iCloud", category: "Subscriptions", amount: 14.99, frequency: "monthly", enabled: true },
   { id: "prime", name: "Amazon Prime", category: "Subscriptions", amount: 9.99, frequency: "monthly", enabled: true },
@@ -27,7 +29,13 @@ const expenseItems = [
   { id: "solar-loan", name: "Solar loan", category: "Debt", amount: 215.51, frequency: "fortnightly", enabled: true },
   { id: "spotify", name: "Spotify", category: "Subscriptions", amount: 4.3, frequency: "monthly", enabled: true },
   { id: "petrol", name: "Petrol", category: "Transport", amount: 40, frequency: "weekly", enabled: true },
+  { id: "dog-food", name: "Dog food", category: "Food", amount: 70, frequency: "weekly", enabled: true },
+  { id: "groceries", name: "Groceries", category: "Groceries", amount: 300, frequency: "weekly", enabled: true },
+  { id: "cc-sandy", name: "CC Sandy", category: "Credit card", amount: 80, frequency: "monthly", enabled: true },
+  { id: "cc-yosh", name: "CC Yosh", category: "Credit card", amount: 50, frequency: "monthly", enabled: true },
 ];
+
+const expenseItems = [...defaultExpenseItems, ...loadSavedExpenses()];
 
 const money = new Intl.NumberFormat("en-AU", {
   style: "currency",
@@ -55,6 +63,12 @@ const targetAmount = document.getElementById("target-amount");
 const extraSaving = document.getElementById("extra-saving");
 const afterTransfer = document.getElementById("after-transfer");
 const insightsList = document.getElementById("insights-list");
+const expenseForm = document.getElementById("expense-form");
+const expenseFormStatus = document.getElementById("expense-form-status");
+const newExpenseName = document.getElementById("new-expense-name");
+const newExpenseCategory = document.getElementById("new-expense-category");
+const newExpenseAmount = document.getElementById("new-expense-amount");
+const newExpenseFrequency = document.getElementById("new-expense-frequency");
 
 function monthlyEquivalent(amount, frequency) {
   return amount * frequencyMultipliers[frequency];
@@ -183,7 +197,7 @@ function renderBreakdown(totalExpenses) {
 
   const rows = Object.entries(grouped).sort((left, right) => right[1] - left[1]);
   if (!rows.length) {
-    categoryBreakdown.innerHTML = "<p class=\"item-meta\">No active expenses selected.</p>";
+    categoryBreakdown.innerHTML = '<p class="item-meta">No active expenses selected.</p>';
     return;
   }
 
@@ -252,6 +266,11 @@ function attachEvents() {
 
     updateItems(type, id, event.target);
   });
+
+  expenseForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    addExpense();
+  });
 }
 
 function updateItems(type, id, target) {
@@ -273,7 +292,74 @@ function updateItems(type, id, target) {
     entry.enabled = target.checked;
   }
 
+  saveCustomExpenses();
   render();
+}
+
+function addExpense() {
+  const name = newExpenseName.value.trim();
+  const category = newExpenseCategory.value.trim();
+  const amount = Math.max(Number(newExpenseAmount.value) || 0, 0);
+  const frequency = newExpenseFrequency.value;
+
+  if (!name || !category || amount <= 0) {
+    expenseFormStatus.textContent = "Please enter a name, category, and amount greater than zero.";
+    return;
+  }
+
+  expenseItems.push({
+    id: createExpenseId(name),
+    name,
+    category,
+    amount,
+    frequency,
+    enabled: true,
+    custom: true,
+  });
+
+  saveCustomExpenses();
+  expenseForm.reset();
+  newExpenseFrequency.value = "monthly";
+  expenseFormStatus.textContent = `${name} was saved.`;
+  render();
+}
+
+function createExpenseId(name) {
+  return `custom-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Date.now()}`;
+}
+
+function loadSavedExpenses() {
+  try {
+    const raw = localStorage.getItem(storageKey);
+    if (!raw) {
+      return [];
+    }
+
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) {
+      return [];
+    }
+
+    return parsed.filter(isValidExpense).map((item) => ({ ...item, custom: true }));
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveCustomExpenses() {
+  const customExpenses = expenseItems.filter((item) => item.custom);
+  localStorage.setItem(storageKey, JSON.stringify(customExpenses));
+}
+
+function isValidExpense(item) {
+  return item
+    && typeof item.id === "string"
+    && typeof item.name === "string"
+    && typeof item.category === "string"
+    && typeof item.amount === "number"
+    && typeof item.frequency === "string"
+    && Object.prototype.hasOwnProperty.call(frequencyMultipliers, item.frequency)
+    && typeof item.enabled === "boolean";
 }
 
 function render() {
