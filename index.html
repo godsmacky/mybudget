@@ -13,7 +13,7 @@
           <p class="eyebrow">Family Budget Dashboard</p>
           <h1>See every recurring cost and plan how to save more each month.</h1>
           <p class="hero-copy">
-            Adjust amounts, change billing frequency, and test savings targets to
+            Adjust amounts, change billing frequency, add new expenses, and test savings targets to
             understand how much room you really have in the budget.
           </p>
         </div>
@@ -84,6 +84,43 @@
           </div>
           <ul id="insights-list" class="insights-list"></ul>
         </section>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Add expense</p>
+            <h2>Save a new ongoing expense</h2>
+          </div>
+          <p class="section-note">
+            New expenses are saved in this browser so they stay available after refresh.
+          </p>
+        </div>
+        <form id="expense-form" class="expense-form">
+          <label class="field">
+            <span>Name</span>
+            <input id="new-expense-name" class="input" type="text" maxlength="60" placeholder="e.g. School fees" required />
+          </label>
+          <label class="field">
+            <span>Category</span>
+            <input id="new-expense-category" class="input" type="text" maxlength="40" placeholder="e.g. Family" required />
+          </label>
+          <label class="field">
+            <span>Amount</span>
+            <input id="new-expense-amount" class="input" type="number" min="0" step="0.01" placeholder="0.00" required />
+          </label>
+          <label class="field">
+            <span>Frequency</span>
+            <select id="new-expense-frequency" class="select">
+              <option value="weekly">Weekly</option>
+              <option value="fortnightly">Fortnightly</option>
+              <option value="monthly" selected>Monthly</option>
+              <option value="quarterly">Quarterly</option>
+            </select>
+          </label>
+          <button type="submit" class="button-primary">Save expense</button>
+        </form>
+        <p id="expense-form-status" class="form-status" aria-live="polite"></p>
       </section>
 
       <section class="card">
